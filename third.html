@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootcamp Registration Success</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81, #7c3aed);
+        min-height: 100vh;
+        overflow-y: auto;
+        padding: 40px 20px;
+        position: relative;
+      }
+
+      /* Scrollbar Styling */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(#00d9ff, #7c3aed);
+        border-radius: 20px;
+      }
+
+      /* Background Circles */
+
+      .circle {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.5;
+        z-index: 0;
+        animation: float 8s infinite ease-in-out;
+      }
+
+      .circle1 {
+        width: 300px;
+        height: 300px;
+        background: #ff00c8;
+        top: -100px;
+        left: -100px;
+      }
+
+      .circle2 {
+        width: 250px;
+        height: 250px;
+        background: #00d9ff;
+        bottom: -80px;
+        right: -80px;
+        animation-delay: 2s;
+      }
+
+      .circle3 {
+        width: 200px;
+        height: 200px;
+        background: #7cff00;
+        top: 40%;
+        left: 10%;
+        animation-delay: 4s;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(30px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        flex-wrap: wrap;
+        overflow: hidden;
+        border-radius: 30px;
+        backdrop-filter: blur(20px);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Left Section */
+
+      .left {
+        flex: 1 1 500px;
+        padding: 60px;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 25px;
+      }
+
+      .badge {
+        width: max-content;
+        padding: 12px 22px;
+        border-radius: 50px;
+        background: linear-gradient(to right, #ff0080, #7928ca);
+        font-size: 15px;
+        font-weight: 600;
+        box-shadow: 0 5px 20px rgba(255, 0, 128, 0.5);
+      }
+
+      h1 {
+        font-size: 55px;
+        line-height: 1.3;
+      }
+
+      h1 span {
+        background: linear-gradient(to right, #00f5ff, #ffffff, #ff9cfb);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .desc {
+        font-size: 18px;
+        line-height: 1.9;
+        color: #e5e7eb;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-top: 10px;
+      }
+
+      .feature-box {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 20px;
+        border-radius: 20px;
+        transition: 0.4s;
+      }
+
+      .feature-box:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .feature-box h3 {
+        margin-bottom: 10px;
+        font-size: 20px;
+      }
+
+      .feature-box p {
+        color: #ddd;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .btn {
+        padding: 15px 32px;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.4s;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: linear-gradient(to right, #06b6d4, #3b82f6);
+        color: white;
+        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .btn-secondary:hover {
+        background: white;
+        color: black;
+        transform: translateY(-5px);
+      }
+
+      /* Right Section */
+
+      .right {
+        flex: 1 1 400px;
+        padding: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .image-card {
+        width: 100%;
+        max-width: 450px;
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .image-card img {
+        width: 100%;
+        height: 650px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 35px;
+        color: white;
+      }
+
+      .overlay h2 {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+
+      .overlay p {
+        font-size: 15px;
+        line-height: 1.8;
+        color: #ddd;
+      }
+
+      .success-icon {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(to right, #22c55e, #16a34a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 40px;
+        border: 5px solid white;
+        box-shadow: 0 10px 30px rgba(34, 197, 94, 0.6);
+      }
+
+      /* Bottom Section */
+
+      .bottom-section {
+        width: 100%;
+        padding: 60px;
+        color: white;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .bottom-section h2 {
+        font-size: 40px;
+        margin-bottom: 20px;
+      }
+
+      .bottom-section p {
+        color: #ddd;
+        line-height: 2;
+        font-size: 17px;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 900px) {
+        h1 {
+          font-size: 40px;
+        }
+
+        .left {
+          padding: 40px;
+        }
+
+        .bottom-section {
+          padding: 40px;
+        }
+
+        .image-card img {
+          height: 500px;
+        }
+      }
+
+      @media (max-width: 500px) {
+        body {
+          padding: 20px 10px;
+        }
+
+        h1 {
+          font-size: 32px;
+        }
+
+        .left,
+        .right,
+        .bottom-section {
+          padding: 25px;
+        }
+
+        .btn {
+          width: 100%;
+          text-align: center;
+        }
+
+        .image-card img {
+          height: 400px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Background Effects -->
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+
+    <!-- Main Container -->
+
+    <div class="container">
+      <!-- LEFT SIDE -->
+
+      <div class="left">
+        <div class="badge">🚀 Registration Successful</div>
+
+        <h1>
+          Congratulations 🎉 <br />
+          You are registered in <span>Full Stack Specialization Bootcamp</span>
+        </h1>
+
+        <p class="desc">
+          Welcome to the amazing world of Full Stack Development. Start your
+          journey with HTML, CSS, JavaScript, React, Node.js, MongoDB, APIs,
+          Projects and much more.
+        </p>
+
+        <div class="features">
+          <div class="feature-box">
+            <h3>💻 Live Projects</h3>
+            <p>
+              Build real world modern projects with practical implementation.
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <h3>🔥 Modern Tech</h3>
+            <p>Learn trending technologies used by professional developers.</p>
+          </div>
+
+          <div class="feature-box">
+            <h3>🎯 Career Growth</h3>
+            <p>Improve your coding skills and prepare for internships/jobs.</p>
+          </div>
+
+          <div class="feature-box">
+            <h3>🌐 Full Stack</h3>
+            <p>Learn frontend + backend + database development together.</p>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <a
+            href="https://www.coursera.org/articles/full-stack-developer?msockid=110b39dcb812636228ec2fb5b9146205"
+            class="btn btn-primary"
+            >Start Learning</a
+          >
+          <a href="https://dev.to/t/fullstack" class="btn btn-secondary"
+            >Join Community</a
+          >
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+
+      <div class="right">
+        <div class="image-card">
+          <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
+            alt="Bootcamp"
+          />
+
+          <div class="overlay">
+            <h2>Future Full Stack Developer</h2>
+
+            <p>
+              Your coding journey begins here. Create beautiful websites, modern
+              apps and powerful backend systems.
+            </p>
+          </div>
+        </div>
+
+        <div class="success-icon">✓</div>
+      </div>
+
+      <!-- BOTTOM CONTENT -->
+
+      <div class="bottom-section">
+        <h2>✨ What's Next?</h2>
+
+        <p>
+          You will receive bootcamp updates, class schedules, project tasks,
+          assignments and mentorship guidance soon. Prepare yourself for an
+          exciting learning experience filled with creativity, coding challenges
+          and real world development.
+          <br /><br />
+
+          Keep practicing daily and stay connected with the developer community.
+          This bootcamp will help you become a confident Full Stack Developer 🚀
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

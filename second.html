@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Full Stack Specialization Bootcamp</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0f172a, #1e293b, #312e81);
+        overflow: hidden;
+        padding: 20px;
+      }
+
+      .background {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        filter: blur(100px);
+        animation: move 8s infinite alternate;
+      }
+
+      .background:nth-child(1) {
+        top: -100px;
+        left: -100px;
+        background: #8b5cf6;
+      }
+
+      .background:nth-child(2) {
+        bottom: -100px;
+        right: -100px;
+        background: #06b6d4;
+      }
+
+      @keyframes move {
+        from {
+          transform: translateY(0px);
+        }
+        to {
+          transform: translateY(40px);
+        }
+      }
+
+      .container {
+        position: relative;
+        width: 100%;
+        max-width: 850px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 25px;
+        padding: 40px;
+        color: white;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        z-index: 2;
+      }
+
+      .title {
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 40px;
+        font-weight: 700;
+        background: linear-gradient(to right, #c084fc, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .subtitle {
+        text-align: center;
+        margin-bottom: 35px;
+        color: #d1d5db;
+        font-size: 16px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .input-box {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .input-box label {
+        margin-bottom: 8px;
+        font-size: 15px;
+        color: #e2e8f0;
+      }
+
+      .input-box input,
+      .input-box select,
+      .input-box textarea {
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        color: white;
+        outline: none;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+
+      .input-box input:focus,
+      .input-box select:focus,
+      .input-box textarea:focus {
+        background: rgba(255, 255, 255, 0.18);
+        transform: scale(1.02);
+        border: 1px solid #22d3ee;
+      }
+
+      textarea {
+        resize: none;
+        height: 50px;
+      }
+
+      .full-width {
+        grid-column: 1 / 3;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(to right, #8b5cf6, #06b6d4);
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.4s;
+        margin-top: 10px;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(34, 211, 238, 0.3);
+      }
+
+      .success-message {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 18px;
+        color: #86efac;
+        display: none;
+        animation: fade 0.5s ease;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      ::placeholder {
+        color: #cbd5e1;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 25px;
+        }
+
+        .title {
+          font-size: 28px;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .full-width {
+          grid-column: auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="background"></div>
+    <div class="background"></div>
+
+    <div class="container">
+      <h1 class="title">Full Stack Specialization Bootcamp</h1>
+
+      <p class="subtitle">Join the next generation of developers 🚀</p>
+
+      <form id="bootcampForm">
+        <div class="form-grid">
+          <div class="input-box">
+            <label>Full Name</label>
+            <input
+              type="text"
+              placeholder="Enter your name"
+              required
+              id="name"
+            />
+          </div>
+
+          <div class="input-box">
+            <label>Email Address</label>
+            <input
+              type="email"
+              placeholder="Enter your email"
+              required
+              id="email"
+            />
+          </div>
+
+          <div class="input-box">
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              placeholder="Enter phone number"
+              required
+              id="password"
+            />
+          </div>
+
+          <div class="input-box">
+            <label>College / University</label>
+            <input type="text" placeholder="Your college name" />
+          </div>
+
+          <div class="input-box">
+            <label>Current Skill Level</label>
+
+            <select required>
+              <option value="">Select Level</option>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </div>
+
+          <div class="input-box">
+            <label>Preferred Technology</label>
+
+            <select required>
+              <option value="">Choose Technology</option>
+              <option>MERN Stack</option>
+              <option>Java Full Stack</option>
+              <option>Python Full Stack</option>
+              <option>AI + Web Development</option>
+            </select>
+          </div>
+
+          <div class="input-box full-width">
+            <label>Why do you want to join this bootcamp?</label>
+
+            <textarea placeholder="Write your motivation here..."></textarea>
+          </div>
+
+          <div class="input-box full-width">
+            <button type="submit" class="btn" id="btn">Register Now 🚀</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="success-message" id="successMessage">
+        🎉 Registration Successful! Welcome to the Bootcamp.
+      </div>
+      <p class="error" id="errorMsg">Please fill all fields first!</p>
+    </div>
+    <!-- <button id="btn">Submit</button> -->
+
+    <script>
+      const form = document.getElementById("bootcampForm");
+      const successMessage = document.getElementById("successMessage");
+      const errorMsg = document.getElementById("errorMsg");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        if (name !== "" && email !== "" && password !== "") {
+          // Dusra page open hoga
+          window.location.href = "third.html";
+        } else {
+          // Error message show hoga
+          errorMsg.style.display = "block";
+        }
+      });
+      successMessage.style.display = "block";
+
+      form.reset();
+
+      setTimeout(() => {
+        successMessage.style.display = "none";
+      }, 4000);
+    </script>
+  </body>
+</html>

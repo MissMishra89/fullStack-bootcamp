@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 150px;
+    }
+    #maindiv {
+      height: 300px;
+      width: 750px;
+
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 15px;
+      background-image: linear-gradient(
+        to right,
+        rgb(239, 161, 247),
+        rgb(244, 177, 195)
+      );
+    }
+
+    #div1 {
+      height: 260px;
+      width: 480px;
+      color: white;
+      font-family: sans-serif;
+      font-weight: 1000px;
+      margin: 10px;
+    }
+    #div1 > h1 {
+      margin: 6px;
+    }
+    #div1 > p {
+      margin: 5px;
+      font-size: 18px;
+    }
+    #div1 > button {
+      margin: 20px;
+      height: 40px;
+      width: 150px;
+      border-radius: 10px;
+      background-image: linear-gradient(
+        to bottom right,
+        orange,
+        rgb(232, 100, 33)
+      );
+      border: 1px solid white;
+      color: white;
+      font-size: 16px;
+    }
+    #div1 > button:hover {
+      width: 160px;
+      height: 45px;
+    }
+    #div2 {
+      height: 260px;
+      width: 280px;
+      /* color: white; */
+      font-family: sans-serif;
+    }
+  </style>
+  <body>
+    <div id="maindiv">
+      <div id="div1">
+        <h1>Full Stack Specialization</h1>
+        <h1>Bootcamp</h1>
+        <p>Join our Full Stack Development program that comes</p>
+        <p>with job opportunities</p>
+        <button id="btn">Explore program</button>
+      </div>
+      <div id="div2">
+        <img src="./Python-cta-7.webp" />
+      </div>
+    </div>
+  </body>
+  <script>
+    const btn = document.getElementById("btn");
+    btn.addEventListener("click", () => {
+      window.location.href = "./second.html";
+    });
+  </script>
+</html>
